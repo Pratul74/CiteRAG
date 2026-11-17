@@ -4,7 +4,7 @@ import pymupdf
 import pytesseract
 
 from .base import BaseLoader
-from .document import Document
+from .document import PDFDocument, Page
 from .exceptions import LoaderError
 from utils import hash_id
 
@@ -13,7 +13,7 @@ class PDFLoader(BaseLoader):
 
     MIN_CHAR_LEN = 20
 
-    def load(self, source: str | Path | bytes) -> Document:
+    def load(self, source: str | Path | bytes) -> PDFDocument:
 
         if isinstance(source, (str, Path)):
             raw_bytes = Path(source).read_bytes()
@@ -24,7 +24,7 @@ class PDFLoader(BaseLoader):
 
         with pymupdf.open(stream=raw_bytes, filetype="pdf") as doc:
 
-            pages_text = []
+            pages = []
             ocr_pages = []
 
             for page_no, page in enumerate(doc):
@@ -35,21 +35,22 @@ class PDFLoader(BaseLoader):
                     text=self._ocr_page(page)
                     ocr_pages.append(page_no)
 
-                pages_text.append(text)
+                pages.append(
+                    Page(page_number=page_no, text=text)
+                )
 
-        final_text="\n\n".join(pages_text)
 
-        if not final_text.strip():
+        if not pages:
             raise LoaderError(f"Text not found in {filename}")
 
-        return Document(
+        return PDFDocument(
             source_id=hash_id(raw_bytes),
             source_type="pdf",
             title=filename,
-            raw_text=final_text,
+            pages=pages,
             meta_data={
                 "filename": filename,
-                "page_count": len(pages_text),
+                "page_count": len(pages),
                 "ocr_pages": ocr_pages,
             },
         )
