@@ -18,8 +18,13 @@ class LoaderFactory:
     }
 
     @classmethod
-    def load_file(cls, path: str | Path, filename: str | None = None) -> Document:
-        name=filename or Path(path).name
+    def load_file(
+        cls, path: str | Path | bytes, filename: str | None = None
+    ) -> Document:
+        if isinstance(path, bytes):
+            name = filename or "uploaded.txt"
+        else:
+            name = filename or Path(path).name
         ext=Path(name).suffix.lower()
         load_cls=cls._EXTENSION_MAP.get(ext)
         if not load_cls:
