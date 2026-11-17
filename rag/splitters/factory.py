@@ -9,13 +9,14 @@ class SplitterFactory:
         "markdown": MarkdownSplitter,
         "url": UrlSplitter,
         "pdf": PDFSplitter,
-        "text": TextSplitter
+        "text": TextSplitter,
+        "txt": TextSplitter,
     }
 
     @classmethod
     def get_splitter(cls, source_type: str, **kwargs) -> BaseSplitter:
         try:
-            splitter_cls=cls._REGISTRY
+            splitter_cls=cls._REGISTRY[source_type]
         except KeyError:
             raise ValueError(
                 f"No splitter registered for source_type={source_type!r}. "
