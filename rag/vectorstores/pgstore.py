@@ -4,7 +4,7 @@ from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from core import settings
-from models import Chunk
+from models import Chunk, Document
 from schemas import ChunkCreate, ChunkRead, ChunkSearchResult
 from .base import BaseVectorStore
 
@@ -33,6 +33,8 @@ class PGVectorStore(BaseVectorStore):
         embedding: list[float],
         k: int = 5,
         document_ids: list[uuid.UUID] | None = None,
+        owner_id: str | None = None,
+        score_threshold: float | None = None,
     ) -> list[ChunkSearchResult]:
         if len(embedding) != settings.EMBEDDING_DIMENSION:
             raise ValueError(
@@ -54,6 +56,10 @@ class PGVectorStore(BaseVectorStore):
         )
         if document_ids:
             stmt = stmt.where(Chunk.document_id.in_(document_ids))
+        if owner_id is not None:
+            stmt = stmt.join(Document, Document.id == Chunk.document_id).where(Document.owner_id == owner_id)
+        if score_threshold is not None:
+            stmt = stmt.where(distance <= 1.0 - score_threshold)
 
         result = await self.db.execute(stmt)
 
