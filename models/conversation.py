@@ -5,8 +5,12 @@ from sqlalchemy import DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func
+from typing import TYPE_CHECKING
 
 from db.database import Base
+
+if TYPE_CHECKING:
+    from .ask_request import AskRequestRecord
 
 
 class Conversation(Base):
@@ -26,6 +30,12 @@ class Conversation(Base):
     messages: Mapped[list["Message"]] = relationship(
         "Message", back_populates="conversation", cascade="all, delete-orphan",
         order_by="Message.created_at",
+    )
+
+    ask_requests: Mapped[list["AskRequestRecord"]] = relationship(
+        "AskRequestRecord",
+        back_populates="conversation",
+        cascade="all, delete-orphan",
     )
 
 
