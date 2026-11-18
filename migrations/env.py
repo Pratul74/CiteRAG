@@ -3,6 +3,7 @@ from alembic import context
 from sqlalchemy import pool
 from sqlalchemy.ext.asyncio import async_engine_from_config
 import asyncio
+import os
 
 from db.database import Base
 from core.config import settings
@@ -10,10 +11,8 @@ from models import Document, Chunk
 
 config = context.config
 
-config.set_main_option(
-    "sqlalchemy.url",
-    settings.DATABASE_URL
-)
+database_url = os.getenv("CITERAG_MIGRATION_DATABASE_URL", settings.DATABASE_URL)
+config.set_main_option("sqlalchemy.url", database_url)
 
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
@@ -23,7 +22,7 @@ target_metadata = Base.metadata
 
 def run_migrations_offline():
     context.configure(
-        url=settings.DATABASE_URL,
+        url=database_url,
         target_metadata=target_metadata,
         literal_binds=True,
         dialect_opts={"paramstyle": "named"},
