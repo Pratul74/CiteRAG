@@ -1,0 +1,6 @@
+[
+  {"case_id": "water_boiling_point", "question": "At sea level what temperature does pure water boil?", "expected_source": "water.txt"},
+  {"case_id": "annual_leave", "question": "How many paid vacation days do full-time employees receive?", "expected_source": "leave.txt"},
+  {"case_id": "tomato_sunlight", "question": "How many hours of direct sunlight do tomato plants need daily?", "expected_source": "garden.txt"},
+  {"case_id": "planet_moons", "question": "Which planet has the most moons?", "expected_source": null}
+]
