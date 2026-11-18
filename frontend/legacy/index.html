@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CiteRAG — Document chat (legacy)</title>
+  <link rel="stylesheet" href="/app/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">✦</span><span>CiteRAG</span></div>
+      <button class="new-chat" id="new-chat"><span>＋</span> New chat</button>
+      <div class="sidebar-label">Your chats</div>
+      <nav class="history" id="history" aria-label="Conversation history"></nav>
+      <div class="sidebar-footer"><span class="status-dot"></span> CiteRAG workspace</div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menu-button" aria-label="Toggle sidebar">☰</button>
+        <div class="mobile-title">CiteRAG</div><div class="topbar-spacer"></div>
+        <button class="auth-button" id="auth-button" type="button">Sign in</button>
+        <a class="docs-link" href="/openapi.json" target="_blank">API schema ↗</a>
+      </header>
+      <section class="chat" id="chat">
+        <div class="welcome" id="welcome"><div class="welcome-icon">✦</div>
+          <h1>What can I help you understand?</h1>
+          <p>Upload a document, then ask questions and get answers grounded in its content.</p>
+          <div class="suggestions">
+            <button data-suggestion="Summarize this document">Summarize this document <span>↗</span></button>
+            <button data-suggestion="What are the key points?">What are the key points? <span>↗</span></button>
+            <button data-suggestion="Find the most important facts">Find the important facts <span>↗</span></button>
+          </div>
+        </div><div class="messages" id="messages"></div>
+      </section>
+      <div class="composer-wrap"><div class="attached" id="attached"></div>
+        <form class="composer" id="composer">
+          <input type="file" id="file-input" accept=".pdf,.txt,.md,.markdown" hidden>
+          <button type="button" class="attach-button" id="attach-button" aria-label="Upload document">＋</button>
+          <textarea id="question" rows="1" placeholder="Ask anything about your document..." aria-label="Question"></textarea>
+          <button type="submit" class="send-button" id="send-button" aria-label="Send question">↑</button>
+        </form>
+        <div class="composer-hint">CiteRAG can make mistakes. Check important information against the source.</div>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
+    <button class="auth-close" id="auth-close" type="button" aria-label="Close sign in">×</button>
+    <div class="brand-mark">✦</div><h2 id="auth-title">Sign in to CiteRAG</h2>
+    <p class="auth-description">Create an account or sign in to access your private documents and chats.</p>
+    <div class="auth-modes" role="group" aria-label="Account action">
+      <button id="auth-mode-login" type="button" aria-pressed="true">Sign in</button>
+      <button id="auth-mode-register" type="button" aria-pressed="false">Create account</button>
+    </div>
+    <form id="auth-form">
+      <label for="auth-username">Username</label>
+      <input id="auth-username" name="username" autocomplete="username" minlength="3" maxlength="32" required>
+      <label for="auth-password">Password</label>
+      <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="12" maxlength="128" required>
+      <p class="auth-message" id="auth-message" role="status" aria-live="polite"></p>
+      <button class="auth-submit" id="auth-submit" type="submit">Sign in</button>
+    </form>
+    <button class="auth-token" id="auth-token" type="button">Use a configured access token</button>
+  </dialog>
+  <script src="/app/app.js"></script>
+</body>
+</html>
