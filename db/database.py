@@ -10,6 +10,7 @@ def get_async_database_url(url: str) -> str:
 
 engine = create_async_engine(
     url=get_async_database_url(settings.DATABASE_URL),
+    connect_args={"timeout": 2},
 )
 
 Base = declarative_base()
