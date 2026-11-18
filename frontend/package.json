@@ -1,0 +1,40 @@
+{
+  "name": "citerag-web",
+  "private": true,
+  "version": "0.1.0",
+  "engines": { "node": ">=20.19" },
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build && node scripts/copy-legacy.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "lint": "eslint . --ext .js,.jsx",
+    "typecheck": "tsc --allowJs --checkJs --noEmit --skipLibCheck --jsx react-jsx --moduleResolution bundler --target ES2022 --module ESNext --lib ES2022,DOM,DOM.Iterable src/main.jsx vite.config.js",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.15.30",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.6",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@vitejs/plugin-react": "^4.7.0",
+    "axe-core": "^4.10.3",
+    "eslint": "^8.57.1",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react": "^7.37.5",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.4.6",
+    "vitest": "^5.1.0"
+  }
+}
