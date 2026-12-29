@@ -1,6 +1,6 @@
 # CiteRAG
 
-CiteRAG is a document-ingestion and cited question-answering service backed by PostgreSQL and pgvector. It provides a React web client and an authenticated API.
+CiteRAG is a document-ingestion and cited question-answering service backed by PostgreSQL and pgvector. It provides a React web client and an authenticated api.
 
 ## Requirements and setup
 
